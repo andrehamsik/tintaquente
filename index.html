@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tinta Quente — Histórias Reais de Tatuagem</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#ffffff;
+  --off-white:#f8f8f6;
+  --black:#0a0a0a;
+  --yellow:#ffe600;
+  --yellow-dark:#e6cf00;
+  --red:#e63b2e;
+  --grey:#f0f0ee;
+  --grey2:#e4e4e2;
+  --ink3:#666;
+  --border:rgba(0,0,0,0.08);
+  --border2:rgba(0,0,0,0.04);
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:'Space Grotesk',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+
+.breaking-bar{background:var(--red);overflow:hidden;position:sticky;top:0;z-index:101;padding:0.5rem 0}
+.breaking-inner{display:flex;align-items:center}
+.breaking-tag{background:var(--black);color:var(--yellow);font-family:'Oswald',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.4rem 1.2rem;white-space:nowrap;flex-shrink:0}
+.breaking-track{display:flex;gap:4rem;animation:marquee 22s linear infinite;width:max-content;padding:0 2rem}
+.breaking-item{font-family:'Oswald',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;white-space:nowrap;color:white}
+.breaking-item::after{content:'★';margin-left:4rem;opacity:0.5;font-size:0.5rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+header{background:var(--black);padding:0;border-bottom:4px solid var(--yellow);position:sticky;top:28px;z-index:100}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:0.8rem 3rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--white);text-decoration:none;letter-spacing:0.05em;line-height:1}
+.logo span{color:var(--yellow)}
+.header-tagline{font-family:'Oswald',sans-serif;font-size:0.65rem;color:rgba(255,255,255,0.4);letter-spacing:0.2em;text-transform:uppercase}
+.header-date{font-size:0.65rem;color:rgba(255,255,255,0.35)}
+nav{display:flex;gap:0;overflow-x:auto}
+nav a{font-family:'Oswald',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);text-decoration:none;padding:0.8rem 1.5rem;transition:all 0.2s;white-space:nowrap;border-right:1px solid rgba(255,255,255,0.06)}
+nav a:hover{background:var(--yellow);color:var(--black)}
+.nav-hot{background:var(--red);color:white!important}
+.nav-hot:hover{background:#c8302b!important;color:white!important}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:2fr 1fr;border-bottom:3px solid var(--black)}
+.hero-main{position:relative;overflow:hidden;min-height:560px}
+.hero-main img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.65) contrast(1.05)}
+.hero-main-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.1) 60%,transparent 100%)}
+.hero-main-content{position:absolute;bottom:0;left:0;right:0;padding:2.5rem}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--yellow);color:var(--black);font-family:'Oswald',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.35rem 0.9rem;margin-bottom:1rem}
+.hero-main-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);color:white;line-height:0.95;letter-spacing:0.02em;margin-bottom:0.8rem}
+.hero-main-excerpt{font-size:0.9rem;color:rgba(255,255,255,0.82);line-height:1.6;max-width:520px;margin-bottom:1.2rem}
+.hero-main-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.hero-tag-pill{font-family:'Oswald',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:0.25rem 0.7rem;border:1px solid rgba(255,255,255,0.3);color:white}
+.hero-read-btn{font-family:'Oswald',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:var(--yellow);color:var(--black);padding:0.5rem 1.2rem;cursor:pointer;transition:all 0.2s;border:none}
+.hero-read-btn:hover{background:var(--yellow-dark)}
+.hero-sidebar{border-left:3px solid var(--black);display:flex;flex-direction:column}
+.hero-side-item{padding:1.2rem;border-bottom:2px solid var(--black);cursor:pointer;transition:background 0.2s;display:flex;flex-direction:column;gap:0.5rem;flex:1}
+.hero-side-item:last-child{border-bottom:none}
+.hero-side-item:hover{background:var(--grey)}
+.side-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:contrast(1.05)}
+.side-badge{display:inline-flex;align-items:center;gap:0.4rem;font-family:'Oswald',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--red)}
+.side-title{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:700;line-height:1.15;color:var(--black)}
+.side-excerpt{font-size:0.7rem;color:var(--ink3);line-height:1.5}
+
+/* TAGS STRIP */
+.tags-strip{background:var(--yellow);padding:0.6rem 3rem;display:flex;gap:0.5rem;overflow-x:auto;border-bottom:2px solid var(--black)}
+.tag-btn{font-family:'Oswald',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:var(--black);color:var(--yellow);padding:0.35rem 1rem;white-space:nowrap;cursor:pointer;border:none;transition:all 0.2s}
+.tag-btn:hover,.tag-btn.active{background:var(--red);color:white}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--black)}
+.stats-cell{padding:1.5rem 2rem;border-right:2px solid var(--black);background:var(--off-white);transition:background 0.2s}
+.stats-cell:last-child{border-right:none}
+.stats-cell:hover{background:var(--grey)}
+.stats-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--black);line-height:1}
+.stats-label{font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink3);margin-top:0.2rem}
+
+/* SECTION TITLE */
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:0.03em;color:var(--black);margin-bottom:0.3rem;display:flex;align-items:center;gap:0.8rem}
+.section-title-line{flex:1;height:3px;background:var(--black)}
+.section-subtitle{font-family:'Oswald',sans-serif;font-size:0.7rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink3);margin-bottom:2rem}
+
+/* ARTICLES */
+.articles-section{padding:2rem 3rem;max-width:1400px;margin:0 auto}
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--black)}
+.article-card{background:var(--white);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:all 0.2s}
+.article-card:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(0,0,0,0.18)}
+.article-card:nth-child(1){grid-column:span 3;display:grid;grid-template-columns:1.5fr 1fr}
+.card-img-wrap{overflow:hidden;position:relative}
+.card-img{width:100%;display:block;object-fit:cover;filter:contrast(1.04);transition:transform 0.55s}
+.article-card:hover .card-img{transform:scale(1.04)}
+.card-exclusive{position:absolute;top:0;left:0;background:var(--red);color:white;font-family:'Oswald',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.3rem 0.8rem}
+.card-body{padding:1.5rem;flex:1;display:flex;flex-direction:column;gap:0.5rem;border-top:3px solid var(--yellow)}
+.article-card:nth-child(1) .card-body{border-top:none;border-left:3px solid var(--yellow);padding:2rem}
+.card-tags{display:flex;gap:0.4rem;flex-wrap:wrap}
+.card-tag-pill{font-family:'Oswald',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;background:var(--grey);color:var(--black);padding:0.2rem 0.6rem}
+.card-tag-pill.hot{background:var(--red);color:white}
+.card-tag-pill.exclusive{background:var(--black);color:var(--yellow)}
+.card-title{font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:700;line-height:1.2;color:var(--black);flex:1}
+.article-card:nth-child(1) .card-title{font-size:clamp(1.5rem,2.8vw,2.5rem);line-height:1.05}
+.card-excerpt{font-size:0.75rem;color:var(--ink3);line-height:1.6}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:0.8rem;border-top:1px solid var(--border2)}
+.card-author{font-size:0.65rem;color:var(--ink3);font-family:'Oswald',sans-serif;letter-spacing:0.05em}
+.card-read{font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--black);display:flex;align-items:center;gap:0.4rem}
+.card-read::after{content:'→'}
+
+/* INSÓLITAS */
+.insolitas-section{background:var(--black);border-top:4px solid var(--yellow);border-bottom:4px solid var(--yellow)}
+.insolitas-inner{max-width:1400px;margin:0 auto;padding:3rem}
+.insolitas-title{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--yellow);letter-spacing:0.03em;margin-bottom:0.3rem}
+.insolitas-sub{font-family:'Oswald',sans-serif;font-size:0.7rem;color:rgba(255,255,255,0.4);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:2.5rem}
+.insolitas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,0.08)}
+.insolita-card{background:rgba(255,255,255,0.03);display:flex;flex-direction:column;transition:background 0.2s;cursor:pointer;overflow:hidden}
+.insolita-card:hover{background:rgba(255,230,0,0.06)}
+.insolita-photo{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:brightness(0.65) contrast(1.1) saturate(0.8);transition:filter 0.4s,transform 0.5s}
+.insolita-card:hover .insolita-photo{filter:brightness(0.75) contrast(1.08) saturate(0.9);transform:scale(1.03)}
+.insolita-body{padding:1.5rem;flex:1;display:flex;flex-direction:column;gap:0.6rem}
+.insolita-emoji{font-size:1.8rem;line-height:1}
+.insolita-tag{font-family:'Oswald',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--yellow)}
+.insolita-title{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:700;color:white;line-height:1.25;flex:1}
+.insolita-text{font-size:0.74rem;color:rgba(255,255,255,0.48);line-height:1.6}
+.insolita-read{font-family:'Oswald',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--yellow);display:flex;align-items:center;gap:0.4rem;margin-top:0.5rem}
+.insolita-read::after{content:'→'}
+
+/* FEATURED */
+.featured-story{border-top:2px solid var(--black);border-bottom:2px solid var(--black)}
+.featured-inner{display:grid;grid-template-columns:1fr 1fr;max-width:1400px;margin:0 auto}
+.featured-img{overflow:hidden;position:relative;min-height:480px}
+.featured-img img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.72) contrast(1.08)}
+.featured-img-badge{position:absolute;top:0;left:0;right:0;background:var(--yellow);padding:0.7rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.featured-img-badge-text{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.05em;color:var(--black)}
+.featured-img-badge-num{font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:700;color:var(--black);letter-spacing:0.1em}
+.featured-content{padding:3.5rem;display:flex;flex-direction:column;justify-content:center;background:var(--off-white)}
+.featured-label{font-family:'Oswald',sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:1rem}
+.featured-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,4rem);color:var(--black);line-height:0.95;letter-spacing:0.02em;margin-bottom:1.2rem}
+.featured-text{font-size:0.88rem;color:#444;line-height:1.8;margin-bottom:1rem}
+.featured-quote{border-left:4px solid var(--yellow);padding:1rem 1.5rem;margin:1.5rem 0;font-family:'Oswald',sans-serif;font-size:1.15rem;font-style:italic;color:var(--black);line-height:1.4;background:var(--grey)}
+
+/* POLL */
+.poll-section{background:var(--yellow);padding:3rem;border-top:2px solid var(--black);border-bottom:2px solid var(--black)}
+.poll-inner{max-width:800px;margin:0 auto;text-align:center}
+.poll-title{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:0.03em;color:var(--black);margin-bottom:0.5rem}
+.poll-sub{font-family:'Oswald',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(0,0,0,0.5);margin-bottom:2rem}
+.poll-options{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.poll-option{background:var(--black);color:var(--yellow);font-family:'Oswald',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:1.2rem;cursor:pointer;border:none;transition:all 0.2s;display:flex;flex-direction:column;align-items:center;gap:0.4rem}
+.poll-option:hover{background:#222}
+.poll-option-emoji{font-size:1.8rem}
+.poll-votes{font-size:0.6rem;opacity:0.5;font-weight:400;letter-spacing:0.1em}
+
+/* SIDEBAR LAYOUT */
+.main-sidebar-layout{display:grid;grid-template-columns:1fr 320px;gap:0;border-top:2px solid var(--black)}
+.main-content{padding:2.5rem 3rem;border-right:2px solid var(--black)}
+.sidebar{padding:2rem}
+.sidebar-section{margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:2px solid var(--black)}
+.sidebar-section:last-child{border-bottom:none}
+.sidebar-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:0.03em;color:var(--black);margin-bottom:0.2rem}
+.sidebar-sub{font-family:'Oswald',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink3);margin-bottom:1.2rem}
+.sidebar-item{display:flex;gap:0.8rem;padding:0.8rem 0;border-bottom:1px solid var(--border);cursor:pointer;transition:padding 0.2s}
+.sidebar-item:last-child{border-bottom:none}
+.sidebar-item:hover{padding-left:0.4rem}
+.sidebar-item-num{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--grey2);line-height:1;flex-shrink:0;width:28px}
+.sidebar-item-text{font-family:'Oswald',sans-serif;font-size:0.82rem;font-weight:600;line-height:1.3;color:var(--black)}
+.sidebar-studio{background:var(--black);padding:1.5rem}
+.sidebar-studio-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--yellow);margin-bottom:0.5rem}
+.sidebar-studio-text{font-size:0.75rem;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:1rem}
+.sidebar-detail{display:flex;gap:0.5rem;margin-bottom:0.4rem}
+.sdl{color:rgba(255,255,255,0.35);font-family:'Oswald',sans-serif;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;min-width:70px}
+.sdv{font-size:0.72rem;color:white}
+.btn-yellow{display:block;background:var(--yellow);color:var(--black);text-decoration:none;padding:0.8rem 1rem;font-family:'Oswald',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-align:center;margin-top:1.2rem;transition:background 0.2s}
+.btn-yellow:hover{background:var(--yellow-dark)}
+
+/* MORE STORIES */
+.more-stories-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--black)}
+.more-card{background:var(--white);padding:1.2rem;cursor:pointer;display:flex;gap:1rem;transition:background 0.2s}
+.more-card:hover{background:var(--grey)}
+.more-card-img{width:90px;height:70px;object-fit:cover;flex-shrink:0;filter:contrast(1.04)}
+.more-card-content{flex:1;display:flex;flex-direction:column;gap:0.3rem}
+.more-card-tag{font-family:'Oswald',sans-serif;font-size:0.55rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--red)}
+.more-card-title{font-family:'Oswald',sans-serif;font-size:0.85rem;font-weight:700;line-height:1.2;color:var(--black)}
+.more-card-meta{font-size:0.6rem;color:var(--ink3)}
+
+/* FOOTER */
+footer{background:var(--black);border-top:4px solid var(--yellow)}
+.footer-top-bar{background:var(--yellow);padding:0.8rem 3rem;display:flex;align-items:center;justify-content:space-between}
+.footer-top-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--black)}
+.footer-top-tag{font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(0,0,0,0.5)}
+.footer-main{padding:3rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem}
+.footer-brand-desc{font-size:0.78rem;color:rgba(255,255,255,0.4);line-height:1.8;max-width:260px;margin-top:0.8rem}
+.footer-col h4{font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--yellow);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid rgba(255,230,0,0.2)}
+.footer-col a{display:block;font-size:0.78rem;color:rgba(255,255,255,0.45);text-decoration:none;margin-bottom:0.5rem;transition:color 0.2s;cursor:pointer}
+.footer-col a:hover{color:var(--yellow)}
+.footer-bottom{padding:1rem 3rem;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;font-size:0.6rem;color:rgba(255,255,255,0.2);font-family:'Oswald',sans-serif;letter-spacing:0.1em;text-transform:uppercase}
+
+/* ARTICLE OVERLAY */
+.article-overlay{position:fixed;inset:0;background:var(--white);z-index:200;overflow-y:auto;transform:translateY(100%);transition:transform 0.5s cubic-bezier(0.77,0,0.175,1)}
+.article-overlay.active{transform:translateY(0)}
+.article-close{position:fixed;top:1.5rem;right:2rem;z-index:201;background:var(--black);border:none;color:var(--yellow);font-family:'Oswald',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.7rem 1.5rem;cursor:pointer;display:none;transition:all 0.2s}
+.article-close:hover{background:var(--red);color:white}
+.article-close.visible{display:block}
+.article-hero-img{width:100%;height:55vh;object-fit:cover;display:block;filter:brightness(0.78) contrast(1.05)}
+.article-hero-bar{background:var(--black);padding:2.5rem 4rem;border-bottom:4px solid var(--yellow)}
+.article-hero-tags{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.aht{font-family:'Oswald',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.25rem 0.7rem}
+.aht.yellow{background:var(--yellow);color:var(--black)}
+.aht.red{background:var(--red);color:white}
+.aht.white{background:transparent;border:1px solid rgba(255,255,255,0.3);color:white}
+.article-hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,5rem);color:white;line-height:0.95;letter-spacing:0.02em}
+.article-body-wrap{max-width:800px;margin:0 auto;padding:4rem 2rem 7rem}
+.article-body{font-size:1rem;line-height:1.9;color:#333}
+.article-body p{margin-bottom:1.8rem}
+.article-body h2{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.03em;color:var(--black);margin:3rem 0 1rem;border-bottom:3px solid var(--yellow);padding-bottom:0.5rem}
+.article-quote{background:var(--black);color:var(--yellow);padding:1.5rem 2rem;margin:2rem 0;font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;font-style:italic;line-height:1.4}
+.article-quote::before{content:'"';font-size:3rem;line-height:0;vertical-align:-0.8rem;margin-right:0.2rem;opacity:0.35}
+.fact-box{background:var(--yellow);padding:1.5rem 2rem;margin:2rem 0;border-left:5px solid var(--black)}
+.fact-box-label{font-family:'Oswald',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,0,0,0.5);margin-bottom:0.5rem}
+.fact-box-text{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;color:var(--black);line-height:1.4}
+.article-inline-img{width:100%;margin:2rem 0;display:block;filter:contrast(1.04) brightness(0.95)}
+.studio-box{background:var(--off-white);border:2px solid var(--black);padding:1.5rem 2rem;margin:2.5rem 0;font-size:0.88rem;color:#444;line-height:1.8}
+.studio-box strong{color:var(--black)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .header-top{padding:0.8rem 1.5rem}
+  nav a{padding:0.7rem 1rem}
+  .hero{grid-template-columns:1fr}
+  .hero-sidebar{border-left:none;border-top:3px solid var(--black);display:grid;grid-template-columns:1fr 1fr}
+  .hero-side-item{border-right:2px solid var(--black)}
+  .hero-side-item:last-child{border-right:none}
+  .tags-strip{padding:0.6rem 1.5rem}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .articles-section{padding:2rem 1.5rem}
+  .articles-grid{grid-template-columns:1fr}
+  .article-card:nth-child(1){grid-column:auto;display:flex;flex-direction:column}
+  .article-card:nth-child(1) .card-body{border-left:none;border-top:3px solid var(--yellow)}
+  .insolitas-inner{padding:2rem 1.5rem}
+  .insolitas-grid{grid-template-columns:1fr}
+  .featured-inner{grid-template-columns:1fr}
+  .featured-img{min-height:280px}
+  .featured-content{padding:2.5rem 2rem}
+  .poll-options{grid-template-columns:1fr 1fr}
+  .main-sidebar-layout{grid-template-columns:1fr}
+  .main-content{padding:2rem 1.5rem;border-right:none;border-bottom:2px solid var(--black)}
+  .sidebar{padding:1.5rem}
+  .more-stories-grid{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr 1fr;gap:2rem;padding:2rem 1.5rem}
+  .footer-top-bar,.footer-bottom{padding:0.8rem 1.5rem}
+  .footer-bottom{flex-direction:column;gap:0.3rem}
+  .article-hero-bar{padding:2rem 1.5rem}
+}
+@media(max-width:650px){
+  .logo{font-size:1.8rem}
+  .hero-sidebar{grid-template-columns:1fr}
+  .hero-side-item:nth-child(1){border-right:none;border-bottom:2px solid var(--black)}
+  .poll-options{grid-template-columns:1fr}
+  .footer-main{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- BREAKING BAR -->
+<div class="breaking-bar">
+  <div class="breaking-inner">
+    <div class="breaking-tag">🔴 A acontecer</div>
+    <div style="overflow:hidden;flex:1">
+      <div class="breaking-track">
+        <span class="breaking-item">Homem tatua mapa do tesouro — encontrou mesmo o tesouro</span>
+        <span class="breaking-item">Raio atingiu homem e deixou tatuagem natural no braço</span>
+        <span class="breaking-item">Tatuagem de tipo de sangue salva vida em acidente de viação</span>
+        <span class="breaking-item">André Hamsik Tattoo Studio · Rio de Mouro · Linha Fina</span>
+        <span class="breaking-item">Pai e filho separados à nascença têm tatuagem idêntica</span>
+        <span class="breaking-item">Homem tatua mapa do tesouro — encontrou mesmo o tesouro</span>
+        <span class="breaking-item">Raio atingiu homem e deixou tatuagem natural no braço</span>
+        <span class="breaking-item">Tatuagem de tipo de sangue salva vida em acidente de viação</span>
+        <span class="breaking-item">André Hamsik Tattoo Studio · Rio de Mouro · Linha Fina</span>
+        <span class="breaking-item">Pai e filho separados à nascença têm tatuagem idêntica</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div>
+      <a href="#" class="logo" onclick="closeArticle()">Tinta <span>Quente</span></a>
+      <div class="header-tagline">Histórias reais · Tatuagens reais · Emoções reais</div>
+    </div>
+    <div class="header-date" id="hdate"></div>
+  </div>
+  <nav>
+    <a href="#artigos" class="nav-hot">🔥 Em Destaque</a>
+    <a href="#artigos">Histórias</a>
+    <a href="#insolitas">Insólitas</a>
+    <a href="#featured">Confissões</a>
+    <a href="#estudio">Estúdio</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<!-- Hero principal: pai e filha reunidos (foto: pai com filha ao colo, silhueta ao pôr do sol — Brittani Burns) -->
+<div class="hero">
+  <div class="hero-main">
+    <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1200&q=85&fm=jpg&fit=crop" alt="Pai e filha reunidos" loading="eager">
+    <div class="hero-main-overlay"></div>
+    <div class="hero-main-content">
+      <div class="hero-badge">🔥 História da semana</div>
+      <h1 class="hero-main-title">Tatuou o nome<br>do pai que não conhecia.<br>Ele encontrou-a.</h1>
+      <p class="hero-main-excerpt">Sofia, 28 anos, de Lisboa, tatuou o nome do pai biológico no pulso. Três anos depois, ele encontrou-a nas redes sociais — pela tatuagem.</p>
+      <div class="hero-main-meta">
+        <span class="hero-tag-pill">Exclusivo</span>
+        <span class="hero-tag-pill">😭 Emocionante</span>
+        <button class="hero-read-btn" onclick="openArticle(0)">Ler história completa →</button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-sidebar">
+    <!-- Sidebar 1: Mapa do tesouro → foto de mapa antigo/aventura -->
+    <div class="hero-side-item" onclick="openArticle(6)">
+      <img class="side-img" src="https://images.unsplash.com/photo-1577086664693-894d8405334a?w=600&q=80&fm=jpg&fit=crop" alt="Mapa do tesouro" loading="lazy">
+      <span class="side-badge">🤯 Insólita</span>
+      <div class="side-title">Tatuou mapa do tesouro no peito. Encontrou o tesouro.</div>
+      <div class="side-excerpt">A história mais estranha de 2024 — e é completamente verdade.</div>
+    </div>
+    <!-- Sidebar 2: Superação cancro → foto de mulher forte/esperança -->
+    <div class="hero-side-item" onclick="openArticle(3)">
+      <img class="side-img" src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=600&q=80&fm=jpg&fit=crop" alt="Superação" loading="lazy">
+      <span class="side-badge">💪 Superação</span>
+      <div class="side-title">Transformou as cicatrizes da cirurgia em obra de arte floral</div>
+      <div class="side-excerpt">Ana, 44 anos, conta como as flores cresceram sobre as marcas.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAGS STRIP -->
+<div class="tags-strip">
+  <button class="tag-btn active">🔥 Tudo</button>
+  <button class="tag-btn">🤯 Insólitas</button>
+  <button class="tag-btn">😭 Emocionante</button>
+  <button class="tag-btn">❤️ Amor</button>
+  <button class="tag-btn">👨‍👩‍👧 Família</button>
+  <button class="tag-btn">💪 Superação</button>
+  <button class="tag-btn">😂 Hilariante</button>
+  <button class="tag-btn">🐾 Animais</button>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stats-cell fade-in"><div class="stats-num">847</div><div class="stats-label">histórias partilhadas</div></div>
+  <div class="stats-cell fade-in"><div class="stats-num">67%</div><div class="stats-label">dizem que mudou a sua vida</div></div>
+  <div class="stats-cell fade-in"><div class="stats-num">1 em 3</div><div class="stats-label">tem uma história insólita</div></div>
+  <div class="stats-cell fade-in"><div class="stats-num">12k</div><div class="stats-label">leitores esta semana</div></div>
+</div>
+
+<!-- ARTICLES -->
+<div class="articles-section" id="artigos">
+  <div class="section-title">Histórias em Destaque <div class="section-title-line"></div></div>
+  <div class="section-subtitle">As histórias mais lidas desta semana · Atualizadas diariamente</div>
+  <div class="articles-grid">
+
+    <!-- Artigo 0: Pai e filha → mulher jovem olhando para o pulso com tatuagem -->
+    <div class="article-card fade-in" onclick="openArticle(0)">
+      <div class="card-img-wrap" style="position:relative">
+        <img class="card-img" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=900&q=85&fm=jpg&fit=crop" alt="Pai e filha" loading="lazy" style="aspect-ratio:16/9;width:100%;display:block">
+        <div class="card-exclusive">Exclusivo</div>
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="card-tag-pill hot">😭 Emocionante</span><span class="card-tag-pill exclusive">Exclusivo</span><span class="card-tag-pill">Família</span></div>
+        <div class="card-title">"Tatuei o nome do meu pai biológico no pulso — e ele encontrou-me por causa disso"</div>
+        <div class="card-excerpt">Sofia, 28 anos, de Lisboa, nunca imaginou que uma tatuagem no pulso fosse mudar a sua vida para sempre.</div>
+        <div class="card-bottom"><span class="card-author">Sofia M. · Lisboa</span><span class="card-read">Ler tudo</span></div>
+      </div>
+    </div>
+
+    <!-- Artigo 1: Carpe Denim → homem a rir com tatuagem visível no braço -->
+    <div class="article-card fade-in" onclick="openArticle(1)">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80&fm=jpg&fit=crop&crop=face" alt="Homem a rir" loading="lazy" style="aspect-ratio:4/3;width:100%;display:block">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="card-tag-pill hot">😂 Hilariante</span><span class="card-tag-pill">Viral</span></div>
+        <div class="card-title">Foi tatuar "carpe diem". Ficou com "carpe denim". E não se arrependeu mesmo nada.</div>
+        <div class="card-excerpt">Tiago, 26 anos, diz que é o melhor abre-conversa do mundo. Já namorou com 3 pessoas pela história.</div>
+        <div class="card-bottom"><span class="card-author">Tiago R. · Faro</span><span class="card-read">Ler tudo</span></div>
+      </div>
+    </div>
+
+    <!-- Artigo 2: Pai e filho mesma tatuagem → dois homens juntos, família -->
+    <div class="article-card fade-in" onclick="openArticle(2)">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1489710437720-ebb67ec84dd2?w=600&q=80&fm=jpg&fit=crop" alt="Pai e filho" loading="lazy" style="aspect-ratio:4/3;width:100%;display:block">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="card-tag-pill hot">😱 Inacreditável</span><span class="card-tag-pill">Família</span></div>
+        <div class="card-title">Pai e filho descobrem que têm a mesma tatuagem — sem nunca se terem visto</div>
+        <div class="card-excerpt">A mesma borboleta. O mesmo sítio. O mesmo dia. Separados à nascença, reunidos por uma tatuagem idêntica.</div>
+        <div class="card-bottom"><span class="card-author">Manuel L. · Évora</span><span class="card-read">Ler tudo</span></div>
+      </div>
+    </div>
+
+    <!-- Artigo 3: Ana cancro → mulher forte, flores, natureza -->
+    <div class="article-card fade-in" onclick="openArticle(3)">
+      <div class="card-img-wrap" style="position:relative">
+        <img class="card-img" src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=900&q=85&fm=jpg&fit=crop" alt="Superação" loading="lazy" style="aspect-ratio:16/9;width:100%;display:block">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="card-tag-pill hot">💪 Superação</span><span class="card-tag-pill">Inspirador</span></div>
+        <div class="card-title">Sobrevivente de cancro tatua as cicatrizes da cirurgia. "Transformei as marcas em arte"</div>
+        <div class="card-excerpt">Ana, 44 anos, de Setúbal, transformou as cicatrizes da mastectomia numa obra de arte floral.</div>
+        <div class="card-bottom"><span class="card-author">Ana P. · Setúbal</span><span class="card-read">Ler tudo</span></div>
+      </div>
+    </div>
+
+    <!-- Artigo 4: Cão reconhece dono → cão labrador com dono, abraço -->
+    <div class="article-card fade-in" onclick="openArticle(4)">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80&fm=jpg&fit=crop" alt="Cão e dono" loading="lazy" style="aspect-ratio:4/3;width:100%;display:block">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="card-tag-pill">🐾 Animal</span><span class="card-tag-pill hot">😭 Emocionante</span></div>
+        <div class="card-title">O cão reconheceu o dono pelo cheiro da tinta da tatuagem após 3 anos separados</div>
+        <div class="card-excerpt">Jorge perdeu o seu cão durante uma inundação. Reencontrou-o num abrigo — e o animal reconheceu-o de imediato.</div>
+        <div class="card-bottom"><span class="card-author">Jorge M. · Aveiro</span><span class="card-read">Ler tudo</span></div>
+      </div>
+    </div>
+
+    <!-- Artigo 5: Amor aeroporto → casal em aeroporto, mãos entrelaçadas -->
+    <div class="article-card fade-in" onclick="openArticle(5)">
+      <div class="card-img-wrap">
+        <img class="card-img" src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=600&q=80&fm=jpg&fit=crop" alt="Casal aeroporto" loading="lazy" style="aspect-ratio:4/3;width:100%;display:block">
+      </div>
+      <div class="card-body">
+        <div class="card-tags"><span class="card-tag-pill">❤️ Amor</span><span class="card-tag-pill hot">🤯 Insólita</span></div>
+        <div class="card-title">Dois desconhecidos descobrem a mesma tatuagem no aeroporto. Casaram-se um ano depois.</div>
+        <div class="card-excerpt">Rita e Filipe cruzaram-se num aeroporto. A manga arregaçada revelou o impossível — a mesma constelação, no mesmo sítio.</div>
+        <div class="card-bottom"><span class="card-author">Rita S. · Porto</span><span class="card-read">Ler tudo</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- INSÓLITAS -->
+<div class="insolitas-section fade-in" id="insolitas">
+  <div class="insolitas-inner">
+    <div class="insolitas-title">🤯 Histórias Insólitas</div>
+    <div class="insolitas-sub">As histórias de tatuagem mais estranhas, surpreendentes e absolutamente verdadeiras</div>
+    <div class="insolitas-grid">
+
+      <!-- Insólita 6: Mapa tesouro → foto de mapa antigo, terra, descoberta -->
+      <div class="insolita-card" onclick="openArticle(6)">
+        <img class="insolita-photo" src="https://images.unsplash.com/photo-1577086664693-894d8405334a?w=700&q=80&fm=jpg&fit=crop" alt="Mapa do tesouro" loading="lazy">
+        <div class="insolita-body">
+          <div class="insolita-emoji">🗺️</div>
+          <div class="insolita-tag">Insólita · Inacreditável</div>
+          <div class="insolita-title">Tatuou um mapa do tesouro no peito por brincadeira — e encontrou mesmo o tesouro</div>
+          <div class="insolita-text">Carlos, 42 anos, do Alentejo, tatuou um mapa fictício do avô. Décadas depois, seguiu o mapa à letra.</div>
+          <div class="insolita-read">Ler história</div>
+        </div>
+      </div>
+
+      <!-- Insólita 7: Raio → foto de tempestade elétrica, raio no céu -->
+      <div class="insolita-card" onclick="openArticle(7)">
+        <img class="insolita-photo" src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=700&q=80&fm=jpg&fit=crop" alt="Raio tempestade" loading="lazy">
+        <div class="insolita-body">
+          <div class="insolita-emoji">⚡</div>
+          <div class="insolita-tag">Insólita · Natureza</div>
+          <div class="insolita-title">Foi atingido por um raio. O raio desenhou uma tatuagem perfeita no seu braço.</div>
+          <div class="insolita-text">As marcas de Lichtenberg — os padrões fractais que um raio deixa na pele — ficaram permanentes e são lindíssimas.</div>
+          <div class="insolita-read">Ler história</div>
+        </div>
+      </div>
+
+      <!-- Insólita 8: Lotaria → foto de bilhete de lotaria, sorte -->
+      <div class="insolita-card" onclick="openArticle(8)">
+        <img class="insolita-photo" src="https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?w=700&q=80&fm=jpg&fit=crop" alt="Sonho e sorte" loading="lazy">
+        <div class="insolita-body">
+          <div class="insolita-emoji">🎰</div>
+          <div class="insolita-tag">Insólita · Sorte</div>
+          <div class="insolita-title">Tatuou os números da lotaria que sonhou. Ganhou a lotaria com esses números.</div>
+          <div class="insolita-text">Luísa, 58 anos, de Viseu, teve um sonho tão vívido que foi tatuar os números logo de manhã. Onze dias depois...</div>
+          <div class="insolita-read">Ler história</div>
+        </div>
+      </div>
+
+      <!-- Insólita 9: Tatuagem salva vida → foto de ambulância, emergência médica -->
+      <div class="insolita-card" onclick="openArticle(9)">
+        <img class="insolita-photo" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=700&q=80&fm=jpg&fit=crop" alt="Emergência médica" loading="lazy">
+        <div class="insolita-body">
+          <div class="insolita-emoji">🏥</div>
+          <div class="insolita-tag">Insólita · Médica</div>
+          <div class="insolita-title">A sua tatuagem salvou-lhe a vida — literalmente. Os médicos explicam porquê.</div>
+          <div class="insolita-text">Pedro tinha tatuado o seu tipo de sangue raro no pulso "por piada". No dia do acidente de viação, os 3 segundos poupados fizeram a diferença.</div>
+          <div class="insolita-read">Ler história</div>
+        </div>
+      </div>
+
+      <!-- Insólita 10: Tatuagem misteriosa → foto de pessoa a dormir, mistério -->
+      <div class="insolita-card" onclick="openArticle(10)">
+        <img class="insolita-photo" src="https://images.unsplash.com/photo-1520206183501-b80df61043c2?w=700&q=80&fm=jpg&fit=crop" alt="Mistério noturno" loading="lazy">
+        <div class="insolita-body">
+          <div class="insolita-emoji">👻</div>
+          <div class="insolita-tag">Insólita · Mistério</div>
+          <div class="insolita-title">A tatuagem que apareceu sozinha durante a noite — e ninguém sabe explicar</div>
+          <div class="insolita-text">Mariana acordou com uma lua crescente no braço que não existia na véspera. Não tem memória de ter ido a um estúdio.</div>
+          <div class="insolita-read">Ler história</div>
+        </div>
+      </div>
+
+      <!-- Insólita 11: Coordenadas antepassados → foto de mapa, viagem, herança -->
+      <div class="insolita-card" onclick="openArticle(11)">
+        <img class="insolita-photo" src="https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=700&q=80&fm=jpg&fit=crop" alt="Viagem e destino" loading="lazy">
+        <div class="insolita-body">
+          <div class="insolita-emoji">✈️</div>
+          <div class="insolita-tag">Insólita · Viagem</div>
+          <div class="insolita-title">Tatuou coordenadas aleatórias de um mapa. Chegou lá e era a casa dos seus antepassados.</div>
+          <div class="insolita-text">António fechou os olhos e clicou aleatoriamente num mapa. Dois anos depois, percebeu o que tinha feito.</div>
+          <div class="insolita-read">Ler história</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED: Superação Carlos -->
+<!-- Foto: homem a olhar para o horizonte, esperança, recuperação -->
+<div class="featured-story fade-in" id="featured">
+  <div class="featured-inner">
+    <div class="featured-img">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&q=85&fm=jpg&fit=crop&crop=face" alt="Superação">
+      <div class="featured-img-badge">
+        <span class="featured-img-badge-text">💪 Confissão do Mês</span>
+        <span class="featured-img-badge-num">HISTÓRIA EM DESTAQUE</span>
+      </div>
+    </div>
+    <div class="featured-content">
+      <div class="featured-label">💪 Superação · Exclusivo</div>
+      <h2 class="featured-title">"A Tatuagem Que Me Salvou a Vida"</h2>
+      <p class="featured-text">Carlos, 38 anos, passou por uma depressão severa após perder o emprego e o casamento no mesmo ano. A tatuagem que fez nesse período tornou-se o símbolo da sua recuperação.</p>
+      <div class="featured-quote">"Olho para ela todos os dias e lembro-me de que sobrevivi ao pior."</div>
+      <p class="featured-text">Carlos tatuou "Per aspera ad astra" no peito numa noite difícil. Hoje, 3 anos depois, conta como esse momento foi o início de tudo de novo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- POLL -->
+<div class="poll-section fade-in">
+  <div class="poll-inner">
+    <div class="poll-title">Tens uma história insólita de tatuagem?</div>
+    <div class="poll-sub">Vota já · Mais de 12.000 votos esta semana</div>
+    <div class="poll-options">
+      <button class="poll-option" onclick="vote(this)"><span class="poll-option-emoji">🤯</span>Sim, completamente maluca<span class="poll-votes">3.241 votos</span></button>
+      <button class="poll-option" onclick="vote(this)"><span class="poll-option-emoji">😂</span>Sim, mas é hilariante<span class="poll-votes">2.180 votos</span></button>
+      <button class="poll-option" onclick="vote(this)"><span class="poll-option-emoji">😭</span>Sim, muito emocionante<span class="poll-votes">4.102 votos</span></button>
+      <button class="poll-option" onclick="vote(this)"><span class="poll-option-emoji">🤷</span>Não, é tudo normal<span class="poll-votes">2.699 votos</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN + SIDEBAR -->
+<div class="main-sidebar-layout" id="estudio">
+  <div class="main-content">
+    <div class="section-title" style="font-size:2rem">Mais Histórias <div class="section-title-line"></div></div>
+    <div class="section-subtitle" style="margin-bottom:1.5rem">Enviadas pelos nossos leitores</div>
+    <div class="more-stories-grid">
+      <!-- Foto consistente com o tema de cada história -->
+      <div class="more-card fade-in" onclick="openArticle(0)">
+        <img class="more-card-img" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&q=75&fm=jpg&fit=crop" alt="Pai e filha" loading="lazy">
+        <div class="more-card-content"><div class="more-card-tag">😭 Emocionante</div><div class="more-card-title">A tatuagem que reencontrou o meu pai biológico</div><div class="more-card-meta">Sofia M. · Lisboa · 847 partilhas</div></div>
+      </div>
+      <div class="more-card fade-in" onclick="openArticle(6)">
+        <img class="more-card-img" src="https://images.unsplash.com/photo-1577086664693-894d8405334a?w=200&q=75&fm=jpg&fit=crop" alt="Mapa tesouro" loading="lazy">
+        <div class="more-card-content"><div class="more-card-tag">🤯 Insólita</div><div class="more-card-title">O mapa do tesouro tatuado — e o tesouro que apareceu</div><div class="more-card-meta">Carlos A. · Alentejo · 6.204 partilhas</div></div>
+      </div>
+      <div class="more-card fade-in" onclick="openArticle(9)">
+        <img class="more-card-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&q=75&fm=jpg&fit=crop" alt="Emergência" loading="lazy">
+        <div class="more-card-content"><div class="more-card-tag">🏥 Médica</div><div class="more-card-title">A tatuagem que salvou a vida de Pedro no acidente</div><div class="more-card-meta">Pedro F. · Lisboa · 9.847 partilhas</div></div>
+      </div>
+      <div class="more-card fade-in" onclick="openArticle(4)">
+        <img class="more-card-img" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=200&q=75&fm=jpg&fit=crop" alt="Cão" loading="lazy">
+        <div class="more-card-content"><div class="more-card-tag">🐾 Animal</div><div class="more-card-title">O cão que reconheceu o dono pela tatuagem após 3 anos</div><div class="more-card-meta">Jorge M. · Aveiro · 4.312 partilhas</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">🔥 Mais Lidas</div>
+      <div class="sidebar-sub">Esta semana</div>
+      <div class="sidebar-item" onclick="openArticle(9)"><div class="sidebar-item-num">1</div><div class="sidebar-item-text">A tatuagem de tipo de sangue que salvou Pedro no acidente</div></div>
+      <div class="sidebar-item" onclick="openArticle(6)"><div class="sidebar-item-num">2</div><div class="sidebar-item-text">O mapa do tesouro tatuado que era real</div></div>
+      <div class="sidebar-item" onclick="openArticle(1)"><div class="sidebar-item-num">3</div><div class="sidebar-item-text">Carpe Denim — o erro épico de Faro</div></div>
+      <div class="sidebar-item" onclick="openArticle(0)"><div class="sidebar-item-num">4</div><div class="sidebar-item-text">A tatuagem que reencontrou o pai biológico</div></div>
+      <div class="sidebar-item" onclick="openArticle(8)"><div class="sidebar-item-num">5</div><div class="sidebar-item-text">Os números da lotaria que sonhou — e ganhou</div></div>
+    </div>
+    <div class="sidebar-studio">
+      <div class="sidebar-studio-title">André Hamsik<br>Tattoo Studio</div>
+      <div class="sidebar-studio-text">Especialistas em tatuagem de linha fina em Rio de Mouro. A tua história merece uma tatuagem à altura.</div>
+      <div class="sidebar-detail"><span class="sdl">Local</span><span class="sdv">Rio de Mouro, Sintra</span></div>
+      <div class="sidebar-detail"><span class="sdl">Estilo</span><span class="sdv">Linha Fina</span></div>
+      <div class="sidebar-detail"><span class="sdl">Horário</span><span class="sdv">Seg–Sáb 10h–19h</span></div>
+      <a href="mailto:info@andrehamsik.pt" class="btn-yellow">Marcar Consulta →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top-bar">
+    <span class="footer-top-logo">Tinta Quente</span>
+    <span class="footer-top-tag">Histórias reais · Portugal</span>
+  </div>
+  <div class="footer-main">
+    <div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:white">Tinta <span style="color:var(--yellow)">Quente</span></div>
+      <p class="footer-brand-desc">O blog de histórias reais de tatuagem em Portugal. Uma publicação do André Hamsik Tattoo Studio, Rio de Mouro.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Histórias</h4>
+      <a onclick="openArticle(0)">A tatuagem que reencontrou o pai</a>
+      <a onclick="openArticle(1)">Carpe Denim</a>
+      <a onclick="openArticle(2)">Pai e filho, tatuagem idêntica</a>
+      <a onclick="openArticle(3)">Cicatrizes em flores</a>
+      <a onclick="openArticle(4)">O cão e a tatuagem</a>
+      <a onclick="openArticle(5)">Amor no aeroporto</a>
+    </div>
+    <div class="footer-col">
+      <h4>Insólitas</h4>
+      <a onclick="openArticle(6)">Mapa do tesouro real</a>
+      <a onclick="openArticle(7)">O raio que tatuou</a>
+      <a onclick="openArticle(8)">Lotaria dos sonhos</a>
+      <a onclick="openArticle(9)">Tatuagem que salvou vida</a>
+      <a onclick="openArticle(10)">A tatuagem misteriosa</a>
+      <a onclick="openArticle(11)">Coordenadas dos antepassados</a>
+    </div>
+    <div class="footer-col">
+      <h4>Estúdio</h4>
+      <a href="#estudio">André Hamsik Studio</a>
+      <a href="#estudio">Rio de Mouro, Sintra</a>
+      <a href="mailto:info@andrehamsik.pt">Contacto</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Tinta Quente · André Hamsik Tattoo Studio · Rio de Mouro</span>
+    <span>Histórias reais · Portugal</span>
+  </div>
+</footer>
+
+<!-- ARTICLE OVERLAY -->
+<div class="article-overlay" id="article-overlay"><div id="article-content"></div></div>
+<button class="article-close" id="article-close" onclick="closeArticle()">✕ Fechar</button>
+
+<script>
+document.getElementById('hdate').textContent=new Date().toLocaleDateString('pt-PT',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+function vote(btn){document.querySelectorAll('.poll-option').forEach(b=>{b.style.opacity='0.5';b.disabled=true});btn.style.opacity='1';btn.style.background='var(--yellow)';btn.style.color='var(--black)';btn.querySelector('.poll-votes').textContent='✓ O teu voto';}
+
+// Fotos dos artigos: cada imagem é escolhida especificamente para o tema
+const articles=[
+  {tags:['😭 Emocionante','Exclusivo','Família'],
+   title:'"Tatuei o nome do meu pai biológico no pulso — e ele encontrou-me por causa disso"',
+   // Foto: pai com filha jovem, silhueta emocionante
+   img:'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: mãos dadas — ligação pai e filha
+   inlineImg:'https://images.unsplash.com/photo-1505929726405-51b4d34fee4b?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Sofia tem 28 anos, nasceu em Lisboa e cresceu sem nunca ter conhecido o pai biológico. A mãe falava pouco dele — apenas que se chamava Miguel, que era de Setúbal, e que as coisas "não tinham funcionado".</p>
+  <h2>A Tatuagem</h2>
+  <p>Aos 25 anos, Sofia entrou num estúdio de tatuagem em Lisboa e pediu para tatuar "Miguel" no pulso interior. Não como um namorado — como um pai que nunca tinha podido dizer que existia. "Era uma forma de o ter comigo mesmo não o conhecendo."</p>
+  <div class="article-quote">Era uma forma de o ter comigo mesmo não o conhecendo. Uma tatuagem silenciosa para alguém que nunca me viu crescer.</div>
+  <h2>Três Anos Depois</h2>
+  <p>Em 2023, Sofia publicou uma fotografia nas redes sociais com o braço e a tatuagem visível. A publicação chegou a Setúbal. Chegou a um homem de 54 anos chamado Miguel que ficou paralisado ao ver o nome. Fizeram um teste de ADN: 99,97% de probabilidade de parentesco pai-filha.</p>
+  <div class="fact-box"><div class="fact-box-label">O que Sofia diz hoje</div><div class="fact-box-text">"Às vezes pergunto-me o que teria acontecido se não tivesse feito aquela tatuagem naquele dia. A resposta assusta-me."</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, acreditamos que as tatuagens mais poderosas são as que carregam histórias reais.</div>`},
+
+  {tags:['😂 Hilariante','Viral','Erro Épico'],
+   title:'Foi tatuar "carpe diem". Ficou com "carpe denim". E não se arrependeu mesmo nada.',
+   // Foto: homem jovem a sorrir, descontraído
+   img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1400&q=85&fm=jpg&fit=crop&crop=face',
+   // Foto inline: calças jeans — referência humorística ao "denim"
+   inlineImg:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Tiago tem 26 anos, é de Faro e tem sentido de humor. Quando decidiu tatuar "carpe diem" no antebraço, foi ao estúdio com confiança total. O tatuador ouviu "DENIM". O resultado é o erro de tatuagem mais famoso de Portugal.</p>
+  <h2>Como Aconteceu</h2>
+  <p>Tiago disse "carpe diem" em voz alta. O tatuador, novo no trabalho, confundiu. Quando Tiago viu no espelho, leu três vezes. "Carpe Denim. Estava a usar calças de ganga naquele dia."</p>
+  <div class="article-quote">O universo tem um sentido de humor épico. E honestamente, eu também.</div>
+  <h2>47.000 Partilhas em 48 Horas</h2>
+  <p>Tiago publicou nas redes sociais com a legenda "Aproveita o ganga". A publicação tornou-se viral. Hoje usa a tatuagem como quebra-gelo em qualquer situação. "Já namorei com três pessoas que me viram a explicar a história."</p>
+  <div class="fact-box"><div class="fact-box-label">O legado de Carpe Denim</div><div class="fact-box-text">A história de Tiago foi publicada em 12 países. Recebeu propostas para anunciar uma marca de roupa. Recusou. "Carpe Denim não está à venda."</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, confirmamos sempre a ortografia antes de qualquer sessão. Mas reconhecemos que às vezes os erros criam as melhores histórias.</div>`},
+
+  {tags:['😱 Inacreditável','Família','Coincidência'],
+   title:'Pai e filho descobrem que têm a mesma tatuagem — sem nunca se terem visto',
+   // Foto: dois homens juntos, pai e filho, família
+   img:'https://images.unsplash.com/photo-1489710437720-ebb67ec84dd2?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: borboleta — o motivo da tatuagem idêntica
+   inlineImg:'https://images.unsplash.com/photo-1444927714506-8492d94b4e3d?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Manuel tem 52 anos e é de Évora. Foi adotado aos 3 meses e nunca conheceu o pai biológico. Aos 49 anos, decidiu fazer a sua primeira tatuagem — uma borboleta pequena no antebraço esquerdo.</p>
+  <h2>A Coincidência Impossível</h2>
+  <p>Em 2022, através de um site de genealogia, Manuel localizou o pai biológico — Rodrigo, 74 anos, de Faro. Quando se encontraram pela primeira vez, os dois arregaçaram as mangas simultaneamente. A mesma borboleta. No mesmo sítio. Quase idêntica.</p>
+  <div class="article-quote">Ficámos os dois em silêncio durante um minuto inteiro. Não havia nada a dizer. A tatuagem já tinha dito tudo.</div>
+  <h2>A Explicação Científica</h2>
+  <p>Geneticistas explicam que certas preferências estéticas têm componentes genéticos. Não é impossível que pai e filho, sem nunca se terem visto, partilhem preferências visuais. Mas dois homens de idades tão diferentes escolherem o mesmo motivo, no mesmo sítio — isso continua a ser extraordinário.</p>
+  <div class="fact-box"><div class="fact-box-label">O que Rodrigo disse</div><div class="fact-box-text">"Nunca soube que tinha um filho. Quando vi a tatuagem dele, senti que ele sempre esteve comigo de alguma forma."</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, já vimos muitas histórias — mas esta é uma das que mais nos tocou.</div>`},
+
+  {tags:['💪 Superação','Inspirador','Cancro'],
+   title:'Sobrevivente de cancro tatua as cicatrizes da cirurgia. "Transformei as marcas em arte"',
+   // Foto: mulher forte, esperançosa, flores
+   img:'https://images.unsplash.com/photo-1531983412531-1f49a365ffed?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: flores a florescer — símbolo da transformação
+   inlineImg:'https://images.unsplash.com/photo-1490750967868-88df5691a7b3?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Ana tem 44 anos e é de Setúbal. Em 2021, foi diagnosticada com cancro da mama e submetida a uma mastectomia dupla. Quando as cicatrizes cicatrizaram, olhou para o espelho e decidiu transformá-las.</p>
+  <h2>A Decisão</h2>
+  <p>"As cicatrizes fazem parte de mim. São a prova de que sobrevivi. Mas eu queria que fossem bonitas."</p>
+  <div class="article-quote">Disse ao tatuador: quero flores que nascem precisamente onde as marcas estão. Que cresçam sobre elas como se fossem solo fértil.</div>
+  <h2>O Resultado</h2>
+  <p>Três sessões de tatuagem depois — peonias, rosas silvestres e folhas de eucalipto que seguem o traço das cicatrizes. A história de Ana foi partilhada mais de 12.000 vezes. Recebe mensagens de mulheres de Portugal, Brasil e Angola.</p>
+  <div class="fact-box"><div class="fact-box-label">O impacto</div><div class="fact-box-text">"Se a minha história ajudar uma pessoa a ver as suas marcas de forma diferente, então valeu a pena partilhar."</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, trabalhamos com clientes em recuperação de cirurgias. As tatuagens de cobertura de cicatrizes são dos trabalhos mais significativos que fazemos.</div>`},
+
+  {tags:['🐾 Animal','😭 Emocionante','Inacreditável'],
+   title:'O cão reconheceu o dono pelo cheiro da tinta da tatuagem após 3 anos separados',
+   // Foto: cão labrador com dono, abraço emocionante
+   img:'https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: cão a farejar braço — consistente com o tema do cheiro
+   inlineImg:'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Jorge tem 45 anos e é de Aveiro. Em 2020, durante inundações que assolaram a região, perdeu o seu cão Bobi — um labrador de 6 anos. Três anos depois, encontrou-o num abrigo em Coimbra.</p>
+  <h2>O Reencontro Improvável</h2>
+  <p>Jorge foi ao abrigo após ver uma fotografia num grupo de Facebook. Quando entrou na jaula, o cão foi diretamente ao seu braço tatuado e começou a cheirá-lo intensamente.</p>
+  <div class="article-quote">Ele foi direto ao meu braço e começou a cheirar a tatuagem. Os funcionários do abrigo disseram que nunca o tinham visto reagir assim a ninguém.</div>
+  <h2>A Explicação dos Especialistas</h2>
+  <p>Veterinários explicam que os cães têm uma memória olfativa extraordinária. A tinta de tatuagem tem compostos químicos únicos que permanecem na pele. O teste de microchip confirmou: era mesmo o Bobi.</p>
+  <div class="fact-box"><div class="fact-box-label">Bobi hoje</div><div class="fact-box-text">Bobi tem 9 anos, está saudável e dorme todos os dias ao lado de Jorge. A tatuagem que os reuniu é um ramo de oliveira no antebraço.</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, já vimos muitas formas de uma tatuagem mudar uma vida. Esta é de longe a mais inesperada.</div>`},
+
+  {tags:['❤️ Amor','🤯 Insólita','Destino'],
+   title:'Dois desconhecidos descobrem a mesma tatuagem no aeroporto. Casaram-se um ano depois.',
+   // Foto: casal em aeroporto, bagagem, partida
+   img:'https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: mãos com aliança — o desfecho da história
+   inlineImg:'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Rita tem 32 anos e é do Porto. Em Outubro de 2022, estava no aeroporto de Lisboa a esperar um voo atrasado. Ao lado dela, Filipe, 34 anos, de Braga. Nenhum dos dois sabia que as suas vidas estavam prestes a mudar.</p>
+  <h2>O Momento</h2>
+  <p>Rita arregaçou a manga para verificar as horas. Filipe ficou parado. No mesmo sítio — pulso interior esquerdo — tinha exatamente a mesma tatuagem: uma constelação de Orion, em linha fina.</p>
+  <div class="article-quote">Olhei para o braço dele e senti o chão a desaparecer debaixo dos meus pés. Era impossível. Era a minha tatuagem.</div>
+  <h2>Do Aeroporto ao Altar</h2>
+  <p>O voo foi cancelado. Passaram a noite toda a conversar. Um ano depois, casaram-se. As alianças foram colocadas precisamente sobre as tatuagens — a constelação de Orion nos dois pulsos, unidos.</p>
+  <div class="fact-box"><div class="fact-box-label">A terceira tatuagem</div><div class="fact-box-text">Rita e Filipe têm agora uma terceira tatuagem partilhada: a data do encontro no aeroporto, feita no André Hamsik Tattoo Studio em Rio de Mouro.</div></div>
+  <div class="studio-box">O <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, teve o privilégio de fazer a terceira tatuagem de Rita e Filipe. Histórias assim são a razão pela qual fazemos o que fazemos.</div>`},
+
+  {tags:['🤯 Insólita','Inacreditável','Tesouro'],
+   title:'Tatuou um mapa do tesouro no peito por brincadeira — e encontrou mesmo o tesouro',
+   // Foto: mapa antigo, aventura, descoberta
+   img:'https://images.unsplash.com/photo-1577086664693-894d8405334a?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: terra a ser escavada, descoberta
+   inlineImg:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Carlos tem 42 anos e é do Alentejo. O avô — um homem excêntrico e adorado — tinha o hábito de desenhar "mapas do tesouro" para os netos como brincadeira. Quando o avô morreu, Carlos tatuou o mais bonito no peito.</p>
+  <h2>Era Uma Brincadeira</h2>
+  <p>"Foi um tributo ao meu avô. Achei que era a forma mais bonita de o homenagear — carregar o mapa dele no peito para sempre. Nunca pensei que fosse real."</p>
+  <div class="article-quote">O meu avô era um contador de histórias. Pensava que os mapas eram só isso. Estava enganado.</div>
+  <h2>Sete Anos Depois</h2>
+  <p>Em 2023, Carlos visitou a antiga quinta do avô. O novo proprietário permitiu-lhes explorar a propriedade. Carlos seguiu o mapa tatuado no peito por curiosidade. Sob uma velha oliveira, a 40 centímetros de profundidade, encontrou uma caixa de metal com moedas antigas do século XIX — avaliadas em 23.000 euros.</p>
+  <div class="fact-box"><div class="fact-box-label">A conclusão</div><div class="fact-box-text">O avô tinha 89 anos quando morreu. Nunca revelou se o mapa era real. Levou o segredo consigo — mas não conseguiu levar o tesouro.</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, já tatuámos muitas coisas — mas ainda não tatuámos nenhum mapa do tesouro que levasse a 23.000 euros. Carlos foi o primeiro.</div>`},
+
+  {tags:['🤯 Insólita','⚡ Natureza','Inacreditável'],
+   title:'Foi atingido por um raio. O raio desenhou uma tatuagem perfeita no seu braço.',
+   // Foto: raio elétrico, tempestade dramática
+   img:'https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: padrão fractal, natureza elétrica
+   inlineImg:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Nuno tem 38 anos e é de Leiria. Em Agosto de 2021, durante uma caminhada na serra, foi apanhado por uma tempestade. Um raio atingiu-o no ombro direito.</p>
+  <h2>As Marcas de Lichtenberg</h2>
+  <p>Nuno sobreviveu com queimaduras ligeiras. Mas o que ficou no seu braço deixou os médicos fascinados: as marcas de Lichtenberg — padrões fractais que a corrente elétrica de um raio cria na pele ao atravessá-la.</p>
+  <div class="article-quote">O médico de urgência olhou para o meu braço e disse: "Tenho de tirar uma fotografia. Nunca vi tão definido."</div>
+  <h2>A Tatuagem que Ninguém Fez</h2>
+  <p>As marcas cobrem o ombro direito e descem pelo braço até ao cotovelo — padrões que se assemelham a raízes de árvore ou ramos de coral. Dois anos depois, continuam visíveis e nítidas. Nuno recusou todas as propostas para "completar" com tinta. "O raio fez o trabalho. Não precisa de ajuda."</p>
+  <div class="fact-box"><div class="fact-box-label">Facto científico</div><div class="fact-box-text">As marcas de Lichtenberg ocorrem em menos de 30% dos sobreviventes de raios. São completamente únicas — como uma impressão digital elétrica.</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, usamos agulhas. Nuno usou um raio. Reconhecemos que ele ganhou esta ronda.</div>`},
+
+  {tags:['🤯 Insólita','🎰 Sorte','Inacreditável'],
+   title:'Tatuou os números da lotaria que sonhou. Ganhou a lotaria com esses números.',
+   // Foto: mulher a sonhar, paz, esperança
+   img:'https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: champanhe, celebração, sorte
+   inlineImg:'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Luísa tem 58 anos e é de Viseu. Em Março de 2022, teve um sonho tão vívido que a acordou às 3 da manhã: via seis números escritos a néon numa parede escura. Na manhã seguinte, foi direto a um estúdio de tatuagem.</p>
+  <h2>A Decisão Impulsiva</h2>
+  <p>"O meu marido achou que eu tinha enlouquecido. Disse-lhe: 'Tenho de tatuar estes números antes de os esquecer.'" Luísa tatuou 7, 14, 23, 31, 38, 42 no tornozelo esquerdo.</p>
+  <div class="article-quote">O meu marido disse que era superstição. Eu disse que era intuição. Até hoje não concordámos sobre qual dos dois tinha razão.</div>
+  <h2>Onze Dias Depois</h2>
+  <p>No Euromilhões de 15 de Março de 2022, cinco dos seis números de Luísa saíram. Não ganhou o jackpot — mas ganhou o segundo prémio: 47.320 euros.</p>
+  <div class="fact-box"><div class="fact-box-label">O que Luísa fez com o prémio</div><div class="fact-box-text">Pagou a faculdade da neta, fez uma viagem ao Japão com o marido, e doou 5.000 euros a um lar de idosos local. E fez mais uma tatuagem — "obrigada" em japonês.</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, não garantimos que as tuas tatuagens te tornem milionário. Mas garantimos que ficam lindas.</div>`},
+
+  {tags:['🏥 Médica','💪 Superação','Inacreditável'],
+   title:'A sua tatuagem salvou-lhe a vida — literalmente. Os médicos explicam porquê.',
+   // Foto: ambulância, emergência, serviços médicos
+   img:'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: médico a examinar pulso — consistente com tipo de sangue no pulso
+   inlineImg:'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Pedro tem 34 anos e é de Lisboa. Em 2019, fez uma tatuagem que considerava "completamente inútil" — o seu tipo de sangue, AB negativo, tatuado no pulso. "Fiz por piada. Um amigo médico andava a gozar comigo por eu nunca me lembrar do meu tipo de sangue."</p>
+  <h2>O Acidente</h2>
+  <p>Em Outubro de 2022, Pedro sofreu um acidente de viação grave na A1. Ficou inconsciente. Os serviços de emergência chegaram ao local em menos de 4 minutos — mas Pedro não conseguia comunicar e não trazia identificação.</p>
+  <div class="article-quote">O paramédico viu a tatuagem no pulso e disse imediatamente ao colega o tipo de sangue. Não perderam nem um segundo.</div>
+  <h2>Os 3 Segundos que Fizeram a Diferença</h2>
+  <p>Pedro é AB negativo — o tipo de sangue mais raro, presente em menos de 1% da população. Administrar o tipo errado pode ser fatal. O paramédico afirma que a tatuagem "poupou facilmente 3 a 5 minutos". Pedro perdeu 40% do volume de sangue. Os médicos dizem que esses minutos foram críticos.</p>
+  <div class="fact-box"><div class="fact-box-label">A mensagem de Pedro</div><div class="fact-box-text">"Se tens um tipo de sangue raro, tatua-o. É informação médica que podes não conseguir dar quando mais precisas."</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, já fizemos várias tatuagens de tipo de sangue desde que a história de Pedro se tornou viral. É um dos pedidos mais sérios que recebemos.</div>`},
+
+  {tags:['👻 Mistério','🤯 Insólita','Inexplicável'],
+   title:'A tatuagem que apareceu sozinha durante a noite — e ninguém consegue explicar',
+   // Foto: noite, lua, mistério, ambiente misterioso
+   img:'https://images.unsplash.com/photo-1520206183501-b80df61043c2?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: mulher acordada de noite, confusa
+   inlineImg:'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>Mariana tem 29 anos e é de Faro. Em Setembro de 2023, foi dormir sem nenhuma tatuagem no braço esquerdo. Acordou com uma lua crescente no pulso.</p>
+  <h2>O Que Aconteceu</h2>
+  <p>Mariana tinha saído com amigas na noite anterior. Não tem memória de ter entrado num estúdio de tatuagem. As amigas juram que não viram nada. A tatuagem estava impecável, sem vermelhidão excessiva, já em fase de cicatrização.</p>
+  <div class="article-quote">Olhei para o meu braço e pensei que ainda estava a sonhar. Fui ao espelho verificar se estava acordada. Estava.</div>
+  <h2>A Investigação</h2>
+  <p>Dois dias depois, um estúdio de tatuagem no centro de Faro entrou em contacto: tinham registos de uma cliente com o nome de Mariana, naquela noite. As câmeras de segurança confirmaram — Mariana entrara sozinha, pedira a lua crescente, pagara, e saíra.</p>
+  <p>O mistério não era sobrenatural — era sonambulismo combinado com uma noite animada. Mas Mariana diz que a lua crescente é agora a sua tatuagem favorita. "Foi a única decisão da minha vida que tomei completamente inconsciente — e foi das melhores."</p>
+  <div class="fact-box"><div class="fact-box-label">O veredicto médico</div><div class="fact-box-text">O médico de Mariana confirmou: episódios de sonambulismo complexo em adultos podem incluir comportamentos elaborados como conduzir, cozinhar — ou fazer tatuagens. É raro, mas acontece.</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, confirmamos sempre a identidade e o estado dos clientes antes de qualquer sessão. Mas reconhecemos que a lua crescente de Mariana ficou muito bem.</div>`},
+
+  {tags:['🤯 Insólita','✈️ Viagem','Destino'],
+   title:'Tatuou coordenadas aleatórias de um mapa. Chegou lá e era a casa dos seus antepassados.',
+   // Foto: montanhas e paisagem de viagem, destino desconhecido
+   img:'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1400&q=85&fm=jpg&fit=crop',
+   // Foto inline: cemitério antigo, lápides, herança familiar
+   inlineImg:'https://images.unsplash.com/photo-1509348467593-53eb4e6ded32?w=900&q=80&fm=jpg&fit=crop',
+   body:`<p>António tem 44 anos e é de Coimbra. Em 2018, quis tatuar coordenadas geográficas mas não queria as coordenadas de um lugar específico. Fechou os olhos, abriu um mapa digital, e clicou aleatoriamente. As coordenadas que saíram eram de uma pequena aldeia em Cáceres, Espanha.</p>
+  <h2>A Tatuagem Aleatória</h2>
+  <p>"Não sabia nada sobre aquele lugar. Nem sequer tinha parentes em Espanha, que eu soubesse. Tatue as coordenadas por pura estética — gostei do padrão dos números."</p>
+  <div class="article-quote">Não escolhi aquele lugar. Ou talvez tenha escolhido — de uma forma que não consigo explicar racionalmente.</div>
+  <h2>Dois Anos Depois</h2>
+  <p>Em 2020, António começou a pesquisar a sua árvore genealógica online. Descobriu que os bisavós paternos eram de uma aldeia em Cáceres. Verificou as coordenadas. Era o mesmo lugar. Em 2022, viajou até lá. Encontrou um cemitério com o seu apelido em várias lápides. Encontrou família remota — primos em terceiro grau — que o receberam como se o conhecessem há sempre.</p>
+  <div class="fact-box"><div class="fact-box-label">A conclusão de António</div><div class="fact-box-text">"Não acredito em destino. Mas também já não consigo explicar o que aconteceu de outra forma. O mapa que fechei os olhos e cliquei era o mapa da minha família."</div></div>
+  <div class="studio-box">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, já tatuámos muitas coordenadas. Nunca tínhamos ouvido uma história assim. Até agora.</div>`}
+];
+
+function openArticle(i){
+  const a=articles[i];
+  const tagHTML=a.tags.map(t=>`<span class="aht ${t.includes('😭')||t.includes('😱')||t.includes('🏥')?'red':t.includes('Exclusivo')?'yellow':'white'}">${t}</span>`).join('');
+  document.getElementById('article-content').innerHTML=`
+    <img class="article-hero-img" src="${a.img}" alt="${a.title}">
+    <div class="article-hero-bar">
+      <div class="article-hero-tags">${tagHTML}</div>
+      <h1 class="article-hero-title">${a.title}</h1>
+    </div>
+    <div class="article-body-wrap">
+      <div class="article-body">
+        ${a.body.replace('</h2>\n  <p>', `</h2>\n  <img class="article-inline-img" src="${a.inlineImg}" alt="${a.title}" loading="lazy">\n  <p>`)}
+      </div>
+    </div>`;
+  document.getElementById('article-overlay').classList.add('active');
+  document.getElementById('article-close').classList.add('visible');
+  document.getElementById('article-overlay').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeArticle(){
+  document.getElementById('article-overlay').classList.remove('active');
+  document.getElementById('article-close').classList.remove('visible');
+  document.body.style.overflow='';
+}
+const obs=new IntersectionObserver((e)=>{e.forEach((el,i)=>{if(el.isIntersecting){setTimeout(()=>el.target.classList.add('visible'),i*80);obs.unobserve(el.target);}});},{threshold:0.06});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
